@@ -11,12 +11,16 @@ import { RouterModule, Routes } from '@angular/router';
 import { Clientservice } from './clientservice';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms'
+import { NameValidatorDirective } from './clientregistration/name-validator.directive';
+import { PasswordValidatorDirective } from './clientregistration/password-validator.directive';
+import { EmailValidatorDirective } from './clientregistration/email-validator.directive';
+
 
 
 const routes: Routes = [
   // Define your routes here, for example:
- // { path: '', component:Home },
-  {path:'',redirectTo:'clientregistration',pathMatch:'full'},
+  { path: '', component:Home },
+ // {path:'',redirectTo:'clientregistration',pathMatch:'full'},
   { path: 'clientregistration', component:Clientregistration },
   { path: 'clientlogin', component:Clientlogin },
   { path: 'mschedule', component:Mschedule }
@@ -33,9 +37,12 @@ const routes: Routes = [
   imports: [
     BrowserModule,
     AppRoutingModule,
-     RouterModule.forRoot(routes),
-     HttpClientModule,
-    FormsModule
+    RouterModule.forRoot(routes),
+    HttpClientModule,
+    FormsModule,
+    NameValidatorDirective,
+    PasswordValidatorDirective,
+    EmailValidatorDirective
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

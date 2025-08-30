@@ -1,66 +1,45 @@
+
 <!-- meeting-schedule.component.html -->
-<h1>Create a Meeting Schedule</h1>
+<div *ngIf="successMessage" class="success-message">
+  <h2>{{ successMessage }}</h2>
+</div>
+<div *ngIf="failedMessage" class="success-failure">
+  <h2>{{ failedMessage }}</h2>
+</div>
 
-<form (ngSubmit)="onSubmit()" #meetingForm="ngForm">
-  <table style="width: 50%; height: 50%;">
-    <tr>
-      <td><label for="meetingTopic">Meeting Topic</label></td>
-      <td>
-        <input
-          type="text"
-          id="meetingTopic"
-          name="meetingTopic"
-          [(ngModel)]="meeting.topic"
-          placeholder="Enter Meeting Topic"
-          required
-        />
-      </td>
-    </tr>
+<h1><strong>Create a Meeting Schedule</strong></h1>
+<div class="meeting-container">
+<form (ngSubmit)="onSubmit(meetingForm)" #meetingForm="ngForm" class="meeting-form">
+  <div class="form-group">
+    <label for="meetingTopic"><b>Meeting Topic</b></label>
+    <input type="text" id="meetingTopic" name="topic" [(ngModel)]="meeting.topic" required #topicRef="ngModel" />
+    <div *ngIf="topicRef.invalid && topicRef.touched" class="error">Topic is required.</div>
+  </div>
 
-    <tr>
-      <td><label for="numberOfPeople">Number of People</label></td>
-      <td>
-        <input
-          type="number"
-          id="numberOfPeople"
-          name="numberOfPeople"
-          [(ngModel)]="meeting.attendees"
-          placeholder="Enter number of people"
-          required
-        />
-      </td>
-    </tr>
+  <div class="form-group">
+    <label for="numberOfPeople"><b>Number of People</b></label>
+    <input type="number" id="numberOfPeople" name="attendees" [(ngModel)]="meeting.attendees" required min="1"
+      #attendeesRef="ngModel" />
+    <div *ngIf="attendeesRef.errors?.['min'] && attendeesRef.touched" class="error">Must be at least 1 attendee.</div>
+  </div>
 
-    <tr>
-      <td><label for="startDateTime">Start Date and Time</label></td>
-      <td>
-        <input
-          type="datetime-local"
-          id="startDateTime"
-          name="startDateTime"
-          [(ngModel)]="meeting.startDateTime"
-          required
-        />
-      </td>
-    </tr>
+  <div class="form-group">
+    <label for="startDateTime"><b>Start Date and Time</b></label>
+    <input type="datetime-local" id="startDateTime" name="startDateTime" [(ngModel)]="meeting.startDateTime" required
+      #startRef="ngModel" />
+    <div *ngIf="startRef.invalid && startRef.touched" class="error">Start time is required.</div>
+    <div *ngIf="startRef.errors?.['futureDate']" class="error">Meeting must be scheduled for a future date and time.</div>
+  </div>
 
-    <tr>
-      <td><label for="endTime">Select End Time</label></td>
-      <td>
-        <input
-          type="time"
-          id="endTime"
-          name="endTime"
-          [(ngModel)]="meeting.endTime"
-          required
-        />
-      </td>
-    </tr>
+  <div class="form-group">
+    <label for="endTime"><b>Select End Time</b></label>
+    <input type="datetime-local" id="endTime" name="endTime" [(ngModel)]="meeting.endTime" required #endRef="ngModel" />
+    <div *ngIf="endRef.invalid && endRef.touched" class="error">End time is required.</div>
+    <div *ngIf="endRef.errors?.['futureDate']" class="error">Meeting must be scheduled for a future date and time.</div>
+  </div>
 
-    <tr>
-      <td colspan="2" style="text-align: center;">
-        <button type="submit">Schedule</button>
-      </td>
-    </tr>
-  </table>
+  <div class="form-actions">
+    <button type="submit"><b>Schedule</b></button>
+  </div>
 </form>
+</div>

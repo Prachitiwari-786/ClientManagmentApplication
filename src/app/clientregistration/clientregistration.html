@@ -1,36 +1,80 @@
-{{message}}
+<app-home></app-home>
+
+<div *ngIf="successMessage" class="success-message">
+  <h2>{{ successMessage }}</h2>
+</div>
+<div *ngIf="failedMessage" class="success-failure">
+  <h2>{{ failedMessage }}</h2>
+</div>
+
+<h1><strong>Create a Client</strong></h1>
+
 <div class="registration-container">
-  <h1><strong>Create a Client</strong></h1>
   <p>Please fill in the form to create a client</p>
-  <form (ngSubmit)="addClient()" #clientForm="ngForm">
+  <form autocomplete="off" (ngSubmit)="addClient(clientForm)" #clientForm="ngForm">
+    <input type="text" style="display:none" />
+    <input type="password" style="display:none" autocomplete="off" />
+
     <div class="form-group">
-      <label for="name"><strong>Name</strong></label>
-      <input type="text" id="name" name="name" placeholder="Enter name" ngModel required />
+      <label for="name"><b>Name</b></label>
+      <input type="text" id="name" name="name" placeholder="Enter name" [(ngModel)]="name" required minlength="3"
+        autocomplete="off" appNameValidator #nameRef="ngModel" />
+      <div *ngIf="nameRef.invalid && nameRef.touched" class="error">
+        <span *ngIf="nameRef.errors?.['required']">Name is required.</span>
+        <span *ngIf="nameRef.errors?.['minlength']">Name must be at least 3 characters.</span>
+        <span *ngIf="nameRef.errors?.['invalidSequence']">Name contains invalid sequence.</span>
+        <span *ngIf="nameRef.errors?.['onlySpecialChar']">Name cannot be only special characters.</span>
+      </div>
     </div>
 
     <div class="form-group">
-      <label for="email"><strong>Email</strong></label>
-      <input type="email" id="email" name="email" placeholder="Enter email" ngModel required />
+      <label for="email"><b>Email</b></label>
+      <input type="email" id="email" name="email" placeholder="Enter email" [(ngModel)]="email" required email
+        appEmailValidator #emailRef="ngModel" (ngModelChange)="onEmailChange($event)"/>
+      <div *ngIf="emailRef.invalid && emailRef.touched" class="error">
+        <span *ngIf="emailRef.errors?.['required']">Email is required.</span>
+        <span *ngIf="emailRef.errors?.['email']">Invalid email format.</span>
+        <span *ngIf="emailRef.errors?.['customEmail']">Email must be in format abc@xyz.com.</span>
+	  </div>
+      <div *ngIf="emailExists" class="error">
+        <span>Email already exists. Please use another email.</span>
+      </div>
     </div>
 
     <div class="form-group">
-      <label for="address"><strong>Address</strong></label>
-      <textarea id="address" name="address" placeholder="Enter address" rows="3" cols="30" ngModel></textarea>
+      <label for="address"><b>Address</b></label>
+      <textarea id="address" name="address" placeholder="Enter address" rows="3" cols="30" [(ngModel)]="address"
+        required #addressRef="ngModel"></textarea>
+      <div *ngIf="addressRef.invalid && addressRef.touched" class="error">
+        <span *ngIf="addressRef.errors?.['required']">Address is required.</span>
+      </div>
     </div>
 
     <div class="form-group">
-      <label for="password"><strong>Password</strong></label>
-      <input type="password" id="password" name="password" placeholder="Enter password" ngModel required />
+      <label for="password"><b>Password</b></label>
+      <input type="password" id="password" name="password" placeholder="Enter password" [(ngModel)]="password"
+        autocomplete="new-password" #passwordRef="ngModel" required appPasswordValidator />
+      <div *ngIf="passwordRef.invalid && passwordRef.touched" class="error">
+        <span *ngIf="passwordRef.errors?.['required']">Password is required.</span>
+        <span *ngIf="passwordRef.errors?.['weakPassword']">Password must include uppercase, number, and special
+          character.</span>
+        <span *ngIf="passwordRef.errors?.['commonPassword']">Avoid common passwords like "password@123".</span>
+      </div>
     </div>
 
     <div class="form-group">
-      <label for="repeatPassword"><strong>Repeat Password</strong></label>
-      <input type="password" id="repeatPassword" name="repeatPassword" placeholder="Repeat password" ngModel required />
+      <label for="repeatPassword"><b>Repeat Password</b></label>
+      <input type="password" id="repeatPassword" name="repeatPassword" [(ngModel)]="repeatPassword"
+        autocomplete="new-password" #repeatPasswordRef="ngModel" required appPasswordValidator />
+      <div *ngIf="repeatPasswordRef.invalid && repeatPasswordRef.touched" class="error">
+        <span *ngIf="repeatPasswordRef.errors?.['required']">Repeat Password is required.</span>
+        <span *ngIf="repeatPasswordRef.value !== passwordRef.value">Passwords do not match.</span>
+      </div>
     </div>
 
-   <div class="form-actions">
-     <button type="submit">Register</button>
-       <!--<button (click)="addClient()">Register</button>-->
+
+    <div class="form-actions">
+      <button type="submit"><b>Register</b></button>
     </div>
   </form>
 </div>
